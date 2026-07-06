@@ -1,0 +1,10 @@
+
+[project]
+name="bulk-notification"
+version="0.1.0"
+dependencies=[
+"azure-cosmos",
+"python-dotenv",
+"requests",
+"tqdm"
+]
