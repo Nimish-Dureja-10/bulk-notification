@@ -5,6 +5,8 @@ load_dotenv()
 
 COSMOS_ENDPOINT=os.getenv("COSMOS_ENDPOINT")
 COSMOS_KEY=os.getenv("COSMOS_KEY")
+COSMOS_ENDPOINT_INDIA=os.getenv("COSMOS_ENDPOINT_INDIA", "https://sdaprofile-india.documents.azure.com:443/")
+COSMOS_KEY_INDIA=os.getenv("COSMOS_KEY_INDIA", "vqSS81IiMnrrNZW4LhCUPBAUDAx1PDeIb4QOKqfr2PsC8CZ3eEeuJZCCd85nzfcp853yOYb2J5GAwi8QdAd1TA==")
 DATABASE_NAME=os.getenv("DATABASE_NAME")
 CONTAINER_NAME=os.getenv("CONTAINER_NAME")
 

@@ -10,8 +10,11 @@ This document explains the complete execution flow of the bulk-notification send
 flowchart TD
     Start([Start Program]) --> InitConfig["Load config.py / Initialize cosmos_client.py"]
     InitConfig --> CallMain["Execute main()"]
-    CallMain --> Fetch["Call fetch_users()"]
-    Fetch --> Split["Call split_users()"]
+    CallMain --> PromptCountry["Prompt User for Country (optional, e.g. ET, TZ)"]
+    PromptCountry --> PromptLimit["Prompt User for Limit (optional)"]
+    PromptLimit --> Fetch["Call fetch_users(country, limit)"]
+    Fetch --> SaveJSON["Save to fetched_users.json"]
+    SaveJSON --> Split["Call split_users()"]
     Split --> InputSubject["Prompt User for Email Subject"]
     InputSubject --> InputEmailBody["Prompt User for Email Body"]
     InputEmailBody --> InputWABody["Prompt User for WhatsApp Message"]
@@ -43,8 +46,15 @@ flowchart TD
   * [cosmos_client.py](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/cosmos_client.py#L5-L6) initializes the `CosmosClient` and configures the database and container client instances.
 
 ### 2. Fetching User Records
-* [main()](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/main.py#L10) invokes [fetch_users()](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/user_service.py#L7-L9).
-* [fetch_users()](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/user_service.py#L7-L9) queries Cosmos DB container to return all items that have the `email` field defined (`SELECT c.id, c.name, c.email FROM c WHERE IS_DEFINED(c.email)`).
+* [main()](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/main.py#L9) prompts the user for:
+  1. An optional country code (e.g., `ET`, `TZ`, `IN`).
+  2. An optional fetch limit.
+* It then invokes [fetch_users(country, limit)](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/user_service.py#L7-L15).
+* [fetch_users(country, limit)](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/user_service.py#L7-L15) dynamically selects which Cosmos DB container client to query:
+  * If `country` is `IN` (India), it routes to `container_india` (`https://sdaprofile-india.documents.azure.com:443/`).
+  * Otherwise, it routes to the global `container` (`https://sdaprofile.documents.azure.com:443/`).
+* The function queries the selected container to return items of type `appusers` that have `profileEmail` defined. If `country` is provided, it filters by the country code (`c.country = @country`). If a limit is specified, it prepends `TOP {limit}` to the select query. SQL aliases project `profileName` as `name` and `profileEmail` as `email`.
+* Once fetched, the list of users is serialized and saved to `fetched_users.json` in the workspace directory for inspection and verification.
 
 ### 3. Contact Classification (Email vs. WhatsApp)
 * [main()](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/main.py#L11) invokes [split_users(users)](file:///c:/Users/afids/Downloads/bulk_notification/bulk_notification/user_service.py#L11-L19).

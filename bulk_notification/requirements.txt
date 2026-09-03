@@ -3,3 +3,6 @@ azure-cosmos
 python-dotenv
 requests
 tqdm
+fastapi
+uvicorn
+python-multipart

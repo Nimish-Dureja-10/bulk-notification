@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Notification Sender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+    <div class="container glass-panel">
+        <header>
+            <h1>Broadcast Hub</h1>
+            <p>Send messages via Email and WhatsApp seamlessly.</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Fetch Users -->
+            <section id="step-1" class="step active">
+                <h2>1. Target Audience</h2>
+                <div class="form-group">
+                    <label for="country">Country Code (Optional)</label>
+                    <input type="text" id="country" placeholder="e.g. ET, TZ, IN">
+                </div>
+                <div class="form-group">
+                    <label for="limit">Limit (Optional)</label>
+                    <input type="number" id="limit" placeholder="e.g. 100">
+                </div>
+                <button id="btn-fetch" class="btn primary-btn">Fetch Users</button>
+                <div id="fetch-results" class="results-box hidden">
+                    <div class="stat">
+                        <span class="stat-value" id="res-total">0</span>
+                        <span class="stat-label">Total</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="res-emails">0</span>
+                        <span class="stat-label">Emails</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="res-phones">0</span>
+                        <span class="stat-label">WhatsApp</span>
+                    </div>
+                </div>
+                <button id="btn-next-1" class="btn secondary-btn hidden mt-4">Continue</button>
+            </section>
+
+            <!-- Step 2: Compose Message -->
+            <section id="step-2" class="step hidden">
+                <h2>2. Compose Message</h2>
+                
+                <div class="form-group">
+                    <label for="subject">Email Subject</label>
+                    <input type="text" id="subject" placeholder="Enter subject...">
+                </div>
+
+                <div class="form-group">
+                    <label for="email-body">Email Body</label>
+                    <textarea id="email-body" rows="4" placeholder="Enter email content..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="wa-body">WhatsApp Message</label>
+                    <textarea id="wa-body" rows="4" placeholder="Enter WhatsApp content..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image-url">Image URL (Optional)</label>
+                    <input type="text" id="image-url" placeholder="https://example.com/image.png">
+                    
+                    <div style="text-align: center; margin: 12px 0; color: var(--text-muted); font-size: 13px;">— OR —</div>
+                    
+                    <label for="image-file">Upload Local Image (Optional)</label>
+                    <input type="file" id="image-file" accept="image/*" style="padding: 10px;">
+                    
+                    <div id="image-preview" class="image-preview hidden">
+                        <img id="preview-img" src="" alt="Preview">
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">Use the placeholder <strong>[IMAGE]</strong> in your message to place the image at a specific location.</p>
+                </div>
+
+                <div class="button-group">
+                    <button id="btn-back-2" class="btn outline-btn">Back</button>
+                    <button id="btn-next-2" class="btn secondary-btn">Review & Send</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Review -->
+            <section id="step-3" class="step hidden">
+                <h2>3. Review & Send</h2>
+                <div class="review-box">
+                    <p><strong>Recipients:</strong> <span id="rev-emails">0</span> Emails, <span id="rev-phones">0</span> WhatsApp</p>
+                    <p><strong>Subject:</strong> <span id="rev-sub"></span></p>
+                </div>
+                <div class="button-group">
+                    <button id="btn-back-3" class="btn outline-btn">Back</button>
+                    <button id="btn-send" class="btn primary-btn pulse">Blast Notifications</button>
+                </div>
+            </section>
+            
+            <!-- Success state -->
+            <section id="step-success" class="step hidden text-center">
+                <div class="success-icon">✓</div>
+                <h2>Notifications Queued!</h2>
+                <p>Your messages are being sent in the background.</p>
+                <button id="btn-restart" class="btn outline-btn mt-4">Send Another Blast</button>
+            </section>
+        </main>
+        
+        <!-- Loading overlay -->
+        <div id="loader" class="loader-overlay hidden">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

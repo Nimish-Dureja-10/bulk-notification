@@ -16,3 +16,9 @@ python main.py
 ```
 
 Note: Update `TURN_BASE_URL` to your Turn.io messages endpoint according to your account configuration.
+
+
+To run the app
+.venv/scripts/activate
+
+uvicorn server:app --port 8000 --reload

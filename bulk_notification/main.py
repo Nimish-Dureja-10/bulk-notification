@@ -5,9 +5,23 @@ from sender import send_email,send_whatsapp
 from utils import chunks
 from config import EMAIL_BATCH_SIZE,WHATSAPP_BATCH_SIZE
 from logger import log
+import json
 
 def main():
-    users=fetch_users()
+    country = input("Country code (optional, e.g. ET, TZ): ").strip().upper()
+    if country == "":
+        country = None
+    
+    limit_input = input("Limit results to fetch (optional, press Enter for all): ").strip()
+    limit = int(limit_input) if limit_input.isdigit() else None
+    
+    print("Fetching users from Cosmos DB...")
+    users = fetch_users(country, limit=limit)
+    
+    with open("fetched_users.json", "w", encoding="utf-8") as f:
+        json.dump(users, f, indent=4)
+    print(f"Saved {len(users)} users to fetched_users.json")
+    
     emails,phones=split_users(users)
     print(f"Users:{len(users)} Emails:{len(emails)} Phones:{len(phones)}")
     subject=input("Email subject: ")
